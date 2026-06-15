@@ -729,23 +729,45 @@
 
     /* ─── 9. SERVIÇOS / PROFISSIONAIS ESPECIALIZADOS ────────────── */
     #servicos { background: var(--blue-light); padding: 84px 24px; }
-    .serv-head { text-align: center; max-width: 760px; margin: 0 auto 18px; }
-    #servicos h2 { color: var(--blue-deep); margin-bottom: 14px; }
-    .serv-sub { color: #555; font-size: 1.08rem; line-height: 1.6; }
-    .serv-intro {
-      max-width: 780px;
-      margin: 0 auto 48px;
-      text-align: center;
-      color: #444;
-      font-size: 1.02rem;
-      line-height: 1.75;
+    #servicos h2 { color: var(--blue-deep); margin-bottom: 16px; }
+    /* Bloco superior: texto (esq) + imagem antes/depois (dir) */
+    .serv-top {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+      max-width: 1120px;
+      margin: 0 auto 56px;
+    }
+    .serv-text h2 { margin-bottom: 16px; }
+    .serv-sub { color: var(--blue-deep); font-weight: 600; font-size: 1.1rem; line-height: 1.5; margin-bottom: 16px; }
+    .serv-intro { color: #555; font-size: 1.02rem; line-height: 1.75; }
+    .serv-figure {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 14px 40px rgba(0,82,180,.18);
+    }
+    .serv-figure img { display: block; width: 100%; height: auto; }
+    .serv-figure figcaption {
+      position: absolute;
+      left: 14px; bottom: 14px;
+      background: rgba(0,82,180,.92);
+      color: #fff;
+      font-size: .78rem;
+      font-weight: 600;
+      letter-spacing: .5px;
+      text-transform: uppercase;
+      padding: 7px 14px;
+      border-radius: 50px;
+      display: flex; align-items: center; gap: 7px;
     }
     .serv-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
       gap: 22px;
-      max-width: 1080px;
-      margin: 0 auto 48px;
+      max-width: 1120px;
+      margin: 0 auto 44px;
     }
     .serv-card {
       background: #fff;
@@ -794,6 +816,11 @@
       .analise-steps { flex-wrap: wrap; }
       .step-item { flex: 1 1 calc(50% - 4px); }   /* grade 2 x 2 */
       .step-chevron { display: none; }
+      /* serviços: texto, imagem e cards empilhados no mobile */
+      .serv-top { grid-template-columns: 1fr; gap: 28px; margin-bottom: 40px; }
+      .serv-figure { order: 2; }
+      .serv-text { order: 1; text-align: center; }
+      .serv-text h2 { font-size: 1.8rem; }
       /* ícones do WhatsApp maiores no mobile */
       .header-cta svg { width: 22px; height: 22px; flex-shrink: 0; }
       .hero-cta svg { width: 26px; height: 26px; flex-shrink: 0; }
@@ -1237,13 +1264,25 @@
 ═══════════════════════════════════════════════════════════════ -->
 <section id="servicos">
   <div class="container">
-    <div class="serv-head fade-in">
-      <h2>Limpeza e manutenção com profissionais especializados</h2>
-      <p class="serv-sub">Mais comodidade para quem quer cuidar da piscina com segurança, responsabilidade e acompanhamento técnico.</p>
+
+    <!-- BLOCO SUPERIOR: texto (esq) + imagem antes/depois (dir) -->
+    <div class="serv-top fade-in">
+      <div class="serv-text">
+        <h2>Limpeza e manutenção com profissionais especializados</h2>
+        <p class="serv-sub">Mais comodidade para quem quer cuidar da piscina com segurança, responsabilidade e acompanhamento técnico.</p>
+        <p class="serv-intro">Além dos produtos certos para o tratamento da sua piscina, a Juju Piscinas também conta com parceria de profissionais treinados em cursos especializados na área. Assim, você pode escolher entre limpezas avulsas ou um serviço mensal de manutenção, com visitas recorrentes para manter a piscina limpa, bem cuidada e pronta para uso.</p>
+      </div>
+
+      <figure class="serv-figure">
+        <img src="Antes e depois.jpeg" alt="Antes e depois de uma piscina cuidada pelos profissionais parceiros da Juju Piscinas" />
+        <figcaption>
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#FF6B2B"/><path d="M5 8l2 2 4-4" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Resultado real: antes e depois
+        </figcaption>
+      </figure>
     </div>
 
-    <p class="serv-intro fade-in">Além dos produtos certos para o tratamento da sua piscina, a Juju Piscinas também conta com parceria de profissionais treinados em cursos especializados na área. Assim, o cliente pode escolher entre contratar limpezas avulsas ou um serviço mensal de manutenção, com visitas recorrentes para manter a piscina limpa, bem cuidada e pronta para uso.</p>
-
+    <!-- BLOCO INFERIOR: cards -->
     <div class="serv-grid fade-in">
 
       <div class="serv-card">
@@ -1256,7 +1295,7 @@
           </svg>
         </div>
         <h3>Limpeza avulsa</h3>
-        <p>Ideal para quem precisa de uma limpeza pontual, seja depois de muito uso, períodos sem manutenção ou quando a piscina precisa de um cuidado extra.</p>
+        <p>Para quem precisa de uma limpeza pontual, depois de muito uso ou de um período sem manutenção.</p>
       </div>
 
       <div class="serv-card">
@@ -1269,7 +1308,7 @@
           </svg>
         </div>
         <h3>Manutenção mensal</h3>
-        <p>Para quem busca mais praticidade no dia a dia, com acompanhamento recorrente e visitas programadas para cuidar da piscina com mais tranquilidade.</p>
+        <p>Visitas programadas e recorrentes para manter a piscina sempre cuidada, com mais praticidade no dia a dia.</p>
       </div>
 
       <div class="serv-card">
@@ -1281,7 +1320,7 @@
           </svg>
         </div>
         <h3>Profissionais treinados</h3>
-        <p>Serviço realizado por profissionais parceiros com treinamento especializado na área de piscinas, oferecendo mais segurança e responsabilidade no cuidado.</p>
+        <p>Profissionais parceiros com treinamento especializado na área, para mais segurança e responsabilidade no cuidado.</p>
       </div>
 
     </div>
